@@ -144,6 +144,24 @@ describe("home page invariants", () => {
     expect(html).toContain('property="og:image"'));
   test("loads the holo script", () =>
     expect(html).toContain('src="/holo.js"'));
+  // Game-night links (docs/publishing.md, "Game-night links"): the band ships
+  // hidden and lime-free; site/rsvp.js reveals it on game day only and does
+  // the lime swap at runtime, so the one-lime count above stays true.
+  test("game-night band ships hidden with no lime button", () => {
+    const m = /<div id="game-night"[^>]*>([\s\S]*?)<\/div>/.exec(html);
+    expect(m).not.toBeNull();
+    expect(m![0]).toContain(" hidden>");
+    expect(m![1]).not.toContain("btn-primary");
+    expect(m![1]).toContain('id="seat-link"');
+    expect(m![1]).toContain('id="zoom-link"');
+  });
+  // Any game-night link in the data must be https: rsvp.js refuses anything
+  // else at runtime, so a bad value would silently hide the band on the night.
+  test("nextGame.table links, when present, are https", () => {
+    const data = JSON.parse(readFileSync(join(SITE, "data/games.json"), "utf8")) as GamesData;
+    for (const url of Object.values(data.nextGame.table ?? {}))
+      expect(url).toMatch(/^https:\/\/[^\s"<>]+$/);
+  });
   // Task 2 additions (2026-08-26 bounty/news/fan pass): the restructured
   // home page loads the runtime fact-filler, carries exactly two bounty
   // notices, runs its news tiles three-up, and opens with the card fan.

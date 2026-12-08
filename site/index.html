@@ -30,6 +30,16 @@
         <h1 class="display">Shareholder Poker</h1>
         <p>No-limit Hold'em, second Tuesday of every month, 7pm PT. $50 buy-in. Cards on Poker Now, faces on Zoom.</p>
         <p class="stat" id="next-game-line">Next game: December 8, 2026 · 7:00pm PT</p>
+        <!-- Game-night links. Hidden by default; site/rsvp.js reveals this only
+             on game day (Pacific time, noon to 3am) when nextGame.table in
+             games.json carries the links, and promotes "Take your seat" to the
+             page's one lime button for the night. Both start as btn-secondary
+             on purpose: the home page test counts lime-button classes in this file. -->
+        <div id="game-night" class="game-night" hidden>
+          <p class="game-night-head">The table is open tonight.</p>
+          <a class="btn-secondary" id="seat-link" href="/#rsvp">Take your seat on Poker Now</a>
+          <a class="btn-secondary" id="zoom-link" href="/#rsvp">Join the Zoom</a>
+        </div>
         <form id="rsvp-form">
           <input type="email" id="rsvp-email" required placeholder="you@example.com"
                  style="padding:.8em 1em; border-radius:6px; border:none; width:min(260px, 100%); margin-right:.5em; margin-bottom:.5em;">

@@ -78,7 +78,11 @@ export type Game = {
 };
 
 export type GamesData = {
-  nextGame: { date: string; time: string };
+  // `table` holds the game-night links the home page shows on game day only
+  // (site/rsvp.js showGameNight; docs/publishing.md "Game-night links").
+  // Optional: absent until the PokerNow link exists, gone once the next
+  // game's nextGame replaces this one.
+  nextGame: { date: string; time: string; table?: { pokernow?: string; zoom?: string } };
   hopeCoin: {
     holder: string;
     since: string;

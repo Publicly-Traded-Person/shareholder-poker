@@ -1,7 +1,11 @@
 {
   "nextGame": {
     "date": "2026-12-08",
-    "time": "7:00pm PT"
+    "time": "7:00pm PT",
+    "table": {
+      "pokernow": "https://www.pokernow.com/mtt/k5m-2026-12-08-R2LsLSDnTu",
+      "zoom": "https://canvasmedical.zoom.us/my/beaugunderson?pwd=rVAdPfjDuJHVCjvm7OabAVvOe5e0tb.1"
+    }
   },
   "portraitUploads": true,
   "hopeCoin": {
