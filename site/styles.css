@@ -124,6 +124,16 @@ h2.display { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0 0 .6em; }
 }
 .btn-secondary:hover { border-color: var(--sapphire); color: var(--sapphire); }
 
+/* Game-night links on the home page's felt band (site/index.html #game-night,
+   revealed by site/rsvp.js on game day only). That night the RSVP submit
+   button is demoted to btn-secondary, and a <button> does not inherit the
+   page font the way a link does, hence the font/cursor line. */
+.game-night { margin: 1.25rem 0 1.5rem; }
+.game-night[hidden] { display: none; }
+.game-night-head { font-weight: 800; font-size: 1.2rem; margin-bottom: .75rem; }
+.game-night a { margin: 0 .35em .5em; }
+.band-cta button.btn-secondary { font: inherit; cursor: pointer; }
+
 /* Rarity accents. The -deep variants exist because the raw metals fail
    contrast as small text on light backgrounds. */
 .rarity-foil     { border-color: var(--foil);     color: var(--foil-deep); }

@@ -120,6 +120,39 @@ or stash the dirty path, then run `bun test tools` again.
    `bun tools/render.ts`: the season page's next-game card, its upcoming
    projections, and `site/next-game.ics` all derive from `nextGame`, and the
    pre-merge drift check fails if the regeneration is skipped.
+   Writing a fresh `nextGame` also drops last month's `table` links, which
+   is correct: those PokerNow and Zoom URLs belong to the game just played.
+
+## Game-night links (the "Take your seat" band)
+
+On game day the home page shows "The table is open tonight." with a lime
+**Take your seat on Poker Now** button and a **Join the Zoom** button. It
+comes from `nextGame.table` in `site/data/games.json`:
+
+```json
+"nextGame": {
+  "date": "2026-12-08",
+  "time": "7:00pm PT",
+  "table": {
+    "pokernow": "https://www.pokernow.com/mtt/...",
+    "zoom": "https://...zoom.us/..."
+  }
+}
+```
+
+- Add `table` as soon as the PokerNow link exists (usually the day before,
+  when Beau posts it). A PR on its own, merged on Mike's go like any
+  visitor-facing change. Leave out either key if that link is not known yet;
+  the band shows whichever exists.
+- The band shows itself **only on game day in Pacific time, noon to 3am**,
+  then hides itself. Nobody has to take it down. `site/rsvp.js`
+  (`showGameNight`) owns the window.
+- While it shows, "Take your seat" is the page's one lime button and the
+  RSVP button turns white. The static HTML keeps both links as
+  `btn-secondary` so the one-lime-button test still holds.
+- Only `https://` links are used; anything else leaves the band hidden.
+- The links are public (the repo is public and so is the day-of Substack
+  post), so put nothing there that the Substack post would not carry.
 6. Review the full diff. Get Mike's explicit go. Push. Cloudflare deploys.
 7. Board: comment results on the month's game issue, close it, open next
    month's issue, add to project #1.

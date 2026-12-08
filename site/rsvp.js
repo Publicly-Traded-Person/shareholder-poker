@@ -1,6 +1,8 @@
 // RSVP form wiring. The next game date comes from /data/games.json, which is the
 // single source of truth: publishing a game updates nextGame there and this page
 // follows. Nothing on the home page hardcodes a date.
+// On game day it also reveals the game-night links (#game-night) from
+// nextGame.table; see showGameNight below for the window and the lime swap.
 // Endpoint contract:
 //   POST /api/rsvp  {email, displayName, game} -> {ok: true} | {error}
 //   GET  /api/rsvp?game=YYYY-MM-DD -> {count, names: [string]}  (never emails)
@@ -64,8 +66,74 @@
       if (!next || !formatDate(next.date)) throw new Error("games.json has no usable nextGame");
       game = next.date;
       applyDates(next);
+      showGameNight(next);
       return next.date;
     });
+
+  // Game-night links. When games.json's nextGame carries a `table` object
+  // ({pokernow, zoom}) and it is game day in Pacific time, from noon until
+  // 3am the next morning, reveal #game-night and make "Take your seat" the
+  // page's one lime button, demoting the RSVP button to secondary for the
+  // night. Outside that window nothing shows, which is the whole point: the
+  // links switch themselves off, so nobody has to remember to pull them.
+  // The post-game publish replaces nextGame with next month's, which drops
+  // the old links from the data too (docs/publishing.md step 5).
+  // The clock is Pacific on purpose, never the visitor's: the game is 7pm PT
+  // for everyone, and a visitor in Bangkok is already on "tomorrow".
+  function pacificNow() {
+    var parts = {};
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Los_Angeles", hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit"
+    }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+    return { date: parts.year + "-" + parts.month + "-" + parts.day, hour: parseInt(parts.hour, 10) };
+  }
+
+  // The calendar day after an ISO date, as an ISO date. Built on UTC so no
+  // local timezone can shift it.
+  function dayAfter(iso) {
+    var d = new Date(iso + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  }
+
+  // Only https links are ever put on the page: a typo or a stray value in
+  // games.json should leave the band hidden, not publish a broken href.
+  function safeLink(url) {
+    return typeof url === "string" && /^https:\/\/[^\s"<>]+$/.test(url) ? url : null;
+  }
+
+  function showGameNight(next) {
+    var box = document.getElementById("game-night");
+    var table = next.table;
+    if (!box || !table) return;
+    var now;
+    try { now = pacificNow(); } catch (e) { return; }
+    var open = (now.date === next.date && now.hour >= 12) ||
+               (now.date === dayAfter(next.date) && now.hour < 3);
+    if (!open) return;
+
+    var seat = document.getElementById("seat-link");
+    var zoom = document.getElementById("zoom-link");
+    var seatUrl = safeLink(table.pokernow);
+    var zoomUrl = safeLink(table.zoom);
+    if (!seatUrl && !zoomUrl) return;
+
+    if (seat) {
+      if (seatUrl) {
+        seat.href = seatUrl;
+        seat.className = "btn-primary";
+        if (submit) submit.className = "btn-secondary";
+      } else {
+        seat.parentNode.removeChild(seat);
+      }
+    }
+    if (zoom) {
+      if (zoomUrl) zoom.href = zoomUrl;
+      else zoom.parentNode.removeChild(zoom);
+    }
+    box.hidden = false;
+  }
 
   loaded.then(refresh).catch(function () {
     say(status, "Could not load the next game date. Refresh the page to try again.");
