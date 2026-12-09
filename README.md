@@ -39,7 +39,7 @@ You cannot sit with us.
 
 | | Achievement | Reward |
 |---|---|---|
-| 💀 | **Hope Slayer** — eliminate the Hope Coin holder | 1 share |
+| 💀 | **Hope Slayer** — eliminate the Hope Coin holder (the final knockout only; a knockout the holder rebuys from does not count) | 1 share |
 | 🪙 | **Hope Coin** — 3 kills on the holder | the Coin |
 | 🃏 | **2-7 Showdown** — reach showdown with 7-2 (5+ at table) | 1 share / 5 if you win |
 | 🎬 | **The Final Countdown** — 7-2 is the final hand | 2 shares / 7 if you win the tourney with it |
