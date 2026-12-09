@@ -1,11 +1,7 @@
 {
   "nextGame": {
-    "date": "2026-12-08",
-    "time": "7:00pm PT",
-    "table": {
-      "pokernow": "https://www.pokernow.com/mtt/k5m-2026-12-08-R2LsLSDnTu",
-      "zoom": "https://canvasmedical.zoom.us/my/beaugunderson?pwd=rVAdPfjDuJHVCjvm7OabAVvOe5e0tb.1"
-    }
+    "date": "2027-01-12",
+    "time": "7:00pm PT"
   },
   "portraitUploads": true,
   "hopeCoin": {
@@ -1288,6 +1284,90 @@
       ],
       "cardSet": "2026-11",
       "cardSetName": "Bangkok"
+    },
+    {
+      "date": "2026-12-08",
+      "hands": 100,
+      "startingStack": 5000,
+      "buyIn": 50,
+      "entries": 11,
+      "pot": 550,
+      "results": [
+        {
+          "handle": "MawTTM",
+          "finish": 1,
+          "payout": 275,
+          "rebuys": 0,
+          "trophies": [],
+          "slug": "matt-w"
+        },
+        {
+          "handle": "joshb",
+          "finish": 2,
+          "payout": 165,
+          "rebuys": 0,
+          "trophies": [
+            "hope-slayer"
+          ],
+          "slug": "josh-b"
+        },
+        {
+          "handle": "jfe",
+          "finish": 3,
+          "payout": 110,
+          "rebuys": 0,
+          "trophies": [],
+          "slug": "j"
+        },
+        {
+          "handle": "bg",
+          "finish": 4,
+          "payout": 0,
+          "rebuys": 0,
+          "trophies": [],
+          "slug": "beau-g"
+        },
+        {
+          "handle": "amaxwell",
+          "finish": 5,
+          "payout": 0,
+          "rebuys": 0,
+          "trophies": [],
+          "slug": "amy-m"
+        },
+        {
+          "handle": "LEWD",
+          "finish": 6,
+          "payout": 0,
+          "rebuys": 0,
+          "trophies": [],
+          "slug": "chris-g"
+        },
+        {
+          "handle": "nickmershon",
+          "finish": 7,
+          "payout": 0,
+          "rebuys": 2,
+          "trophies": [],
+          "slug": "nick-m"
+        },
+        {
+          "handle": "kmikeym",
+          "finish": 8,
+          "payout": 0,
+          "rebuys": 0,
+          "trophies": [],
+          "slug": "kmikeym"
+        },
+        {
+          "handle": "MoHDI_Drew",
+          "finish": 9,
+          "payout": 0,
+          "rebuys": 0,
+          "trophies": [],
+          "slug": "drew-a"
+        }
+      ]
     }
   ]
 }
