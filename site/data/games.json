@@ -1299,7 +1299,18 @@
           "payout": 275,
           "rebuys": 0,
           "trophies": [],
-          "slug": "matt-w"
+          "slug": "matt-w",
+          "card": {
+            "metal": "foil",
+            "file": "card-1-mawttm.png",
+            "title": "Champion",
+            "art": [
+              36,
+              210,
+              604,
+              232
+            ]
+          }
         },
         {
           "handle": "joshb",
@@ -1309,7 +1320,18 @@
           "trophies": [
             "hope-slayer"
           ],
-          "slug": "josh-b"
+          "slug": "josh-b",
+          "card": {
+            "metal": "sapphire",
+            "file": "card-2-joshb.png",
+            "title": "Runner-up",
+            "art": [
+              36,
+              205,
+              604,
+              232
+            ]
+          }
         },
         {
           "handle": "jfe",
@@ -1317,7 +1339,18 @@
           "payout": 110,
           "rebuys": 0,
           "trophies": [],
-          "slug": "j"
+          "slug": "j",
+          "card": {
+            "metal": "sapphire",
+            "file": "card-3-jfe.png",
+            "title": "3rd",
+            "art": [
+              36,
+              205,
+              604,
+              232
+            ]
+          }
         },
         {
           "handle": "bg",
@@ -1325,7 +1358,18 @@
           "payout": 0,
           "rebuys": 0,
           "trophies": [],
-          "slug": "beau-g"
+          "slug": "beau-g",
+          "card": {
+            "metal": "pewter",
+            "file": "card-4-bg.png",
+            "title": "4th",
+            "art": [
+              36,
+              205,
+              604,
+              232
+            ]
+          }
         },
         {
           "handle": "amaxwell",
@@ -1333,7 +1377,18 @@
           "payout": 0,
           "rebuys": 0,
           "trophies": [],
-          "slug": "amy-m"
+          "slug": "amy-m",
+          "card": {
+            "metal": "pewter",
+            "file": "card-5-amaxwell.png",
+            "title": "5th",
+            "art": [
+              36,
+              205,
+              604,
+              232
+            ]
+          }
         },
         {
           "handle": "LEWD",
@@ -1341,7 +1396,18 @@
           "payout": 0,
           "rebuys": 0,
           "trophies": [],
-          "slug": "chris-g"
+          "slug": "chris-g",
+          "card": {
+            "metal": "pewter",
+            "file": "card-6-lewd.png",
+            "title": "6th",
+            "art": [
+              36,
+              205,
+              604,
+              232
+            ]
+          }
         },
         {
           "handle": "nickmershon",
@@ -1349,7 +1415,18 @@
           "payout": 0,
           "rebuys": 2,
           "trophies": [],
-          "slug": "nick-m"
+          "slug": "nick-m",
+          "card": {
+            "metal": "sapphire",
+            "file": "card-7-nickmershon.png",
+            "title": "7th",
+            "art": [
+              36,
+              205,
+              604,
+              232
+            ]
+          }
         },
         {
           "handle": "kmikeym",
@@ -1357,7 +1434,18 @@
           "payout": 0,
           "rebuys": 0,
           "trophies": [],
-          "slug": "kmikeym"
+          "slug": "kmikeym",
+          "card": {
+            "metal": "copper",
+            "file": "card-8-kmikeym.png",
+            "title": "The Founder",
+            "art": [
+              36,
+              205,
+              604,
+              232
+            ]
+          }
         },
         {
           "handle": "MoHDI_Drew",
@@ -1365,9 +1453,22 @@
           "payout": 0,
           "rebuys": 0,
           "trophies": [],
-          "slug": "drew-a"
+          "slug": "drew-a",
+          "card": {
+            "metal": "pewter",
+            "file": "card-9-mohdi_drew.png",
+            "title": "9th",
+            "art": [
+              36,
+              205,
+              604,
+              232
+            ]
+          }
         }
-      ]
+      ],
+      "cardSet": "2026-12",
+      "cardSetName": "The River Ten"
     }
   ]
 }
